@@ -52,6 +52,9 @@
           <option value="neon">Neon</option>
           <option value="fire">Fire</option>
           <option value="ocean">Ocean</option>
+          <option value="universe">Universe</option>
+          <option value="cyberpunk">Cyberpunk</option>
+          <option value="mystery">Mystery</option>
         </select>
       </div>
 
@@ -61,6 +64,9 @@
           <option value="attract">Attract to cursor</option>
           <option value="repel">Repel from cursor</option>
           <option value="swirl">Swirl around cursor</option>
+          <option value="orbit">Orbit around cursor</option>
+          <option value="pulse">Pulse waves</option>
+          <option value="chaos">Chaos mode</option>
         </select>
       </div>
 
@@ -70,6 +76,9 @@
           <option value="spawn">Spawn particles</option>
           <option value="explode">Explode particles</option>
           <option value="reset">Reset particles</option>
+          <option value="freeze">Freeze particles</option>
+          <option value="gravity">Gravity shift</option>
+          <option value="colorBurst">Color burst</option>
         </select>
       </div>
 
@@ -77,7 +86,10 @@
         <button id="resetSettings" class="settings-action" type="button">Reset defaults</button>
       </div>
 
-      <p class="settings-note">Touch: 1 finger attract, 2 fingers repel, 3 fingers burst.</p>
+      <p class="settings-note">
+        <strong>Touch controls:</strong> 1 finger = attract, 2 fingers = repel, 3 fingers = burst. 
+        <strong>Right-click:</strong> Explode particles. Double-click: Reset.
+      </p>
     </aside>
 
     <canvas id="particleCanvas"></canvas>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Particle Playground</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="overlay">
+      <h1>Particle Playground</h1>
+      <p>Move your mouse to attract and repel particles.</p>
+    </header>
+
+    <aside class="settings-panel" id="settingsPanel">
+      <div class="settings-header">
+        <h2>Settings</h2>
+      </div>
+
+      <div class="setting-group">
+        <label for="particleCount">Particle Count <span id="particleCountValue">120</span></label>
+        <input id="particleCount" type="range" min="20" max="280" step="10" value="120" />
+      </div>
+
+      <div class="setting-group">
+        <label for="particleSpeed">Particle Speed <span id="particleSpeedValue">1.0</span></label>
+        <input id="particleSpeed" type="range" min="0.2" max="2.4" step="0.1" value="1.0" />
+      </div>
+
+      <div class="setting-group">
+        <label for="interactionStrength">Interaction Strength <span id="interactionStrengthValue">0.08</span></label>
+        <input id="interactionStrength" type="range" min="0.02" max="0.18" step="0.01" value="0.08" />
+      </div>
+
+      <div class="setting-group">
+        <label for="particleSize">Size Range <span id="particleSizeValue">3–9</span></label>
+        <input id="particleSize" type="range" min="2" max="14" step="1" value="9" />
+      </div>
+
+      <div class="setting-group">
+        <label for="colorMode">Color Mode</label>
+        <select id="colorMode">
+          <option value="palette">Predefined palette</option>
+          <option value="random">Random colors</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label for="themeSelect">Visual Theme</label>
+        <select id="themeSelect">
+          <option value="neon">Neon</option>
+          <option value="fire">Fire</option>
+          <option value="ocean">Ocean</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label for="interactionMode">Interaction Mode</label>
+        <select id="interactionMode">
+          <option value="attract">Attract to cursor</option>
+          <option value="repel">Repel from cursor</option>
+          <option value="swirl">Swirl around cursor</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label for="clickBehavior">Left-click action</label>
+        <select id="clickBehavior">
+          <option value="spawn">Spawn particles</option>
+          <option value="explode">Explode particles</option>
+          <option value="reset">Reset particles</option>
+        </select>
+      </div>
+
+      <div class="settings-actions">
+        <button id="resetSettings" class="settings-action" type="button">Reset defaults</button>
+      </div>
+
+      <p class="settings-note">Touch: 1 finger attract, 2 fingers repel, 3 fingers burst.</p>
+    </aside>
+
+    <canvas id="particleCanvas"></canvas>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

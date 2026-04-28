@@ -1,0 +1,168 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --surface: rgba(13, 20, 34, 0.92);
+  --panel: rgba(17, 25, 42, 0.9);
+  --text: #e6ecff;
+  --subtle: #99a7cc;
+  --accent: #7c9cff;
+  --accent-2: #73d6c2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, rgba(124, 156, 255, 0.16), transparent 24%),
+              radial-gradient(circle at bottom right, rgba(115, 214, 194, 0.12), transparent 24%),
+              var(--bg);
+  color: var(--text);
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  left: 1.5rem;
+  top: 1.5rem;
+  padding: 1rem 1.25rem;
+  max-width: 320px;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  z-index: 2;
+}
+
+.overlay h1 {
+  font-size: clamp(1.5rem, 2vw, 2.25rem);
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.03em;
+}
+
+.overlay p {
+  color: var(--subtle);
+  line-height: 1.6;
+}
+
+.settings-panel {
+  position: absolute;
+  right: 1.5rem;
+  top: 1.5rem;
+  width: min(320px, calc(100% - 3rem));
+  padding: 1rem 1rem 0.85rem;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+  z-index: 3;
+}
+
+.settings-header {
+  margin-bottom: 0.85rem;
+}
+
+.settings-header h2 {
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.setting-group {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.setting-group label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.setting-group input,
+.setting-group select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.setting-group input[type="range"] {
+  accent-color: var(--accent);
+}
+
+.setting-group select {
+  appearance: none;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.9rem;
+}
+
+.settings-action {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(124, 156, 255, 0.14);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.settings-action:hover {
+  background: rgba(124, 156, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+.settings-note {
+  margin: 0 0 1rem;
+  color: var(--subtle);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .settings-panel,
+  .overlay {
+    left: 1rem;
+    right: 1rem;
+    top: 1rem;
+    width: auto;
+  }
+
+  .settings-panel {
+    right: 1rem;
+  }
+}
+
